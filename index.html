@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biến ảnh thành Video Vẽ Tay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- THANH CÀI ĐẶT BÊN TRÁI -->
+        <aside class="settings-panel">
+            <header>
+                <h1>Hand-Drawing Video Creator</h1>
+                <p>Biến ảnh tĩnh thành video hiệu ứng vẽ tay.</p>
+            </header>
+
+            <div class="settings-group" id="step1">
+                <fieldset>
+                    <legend>Bước 1: Cài đặt thông số</legend>
+                    <div class="setting-item">
+                        <label for="duration">Thời lượng video (giây):</label>
+                        <div class="slider-container">
+                            <input type="range" id="duration" name="duration" min="1" max="10" value="5">
+                            <span id="duration-value">5s</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="hand-upload">Tải lên ảnh bàn tay (.png nền trong):</label>
+                        <input type="file" id="hand-upload" accept="image/png">
+                    </div>
+                    <div class="setting-item" id="hand-pointer-setter" style="display: none;">
+                        <label>Chọn điểm vẽ trên bàn tay:</label>
+                        <canvas id="hand-preview-canvas"></canvas>
+                        <small>Click vào ảnh bàn tay để chọn vị trí đầu bút.</small>
+                    </div>
+                    <div class="setting-item">
+                        <label for="overlay-color">Chọn màu lớp phủ:</label>
+                        <input type="color" id="overlay-color" value="#FFFFFF">
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="settings-group" id="step2" style="opacity: 0.5; pointer-events: none;">
+                <fieldset>
+                    <legend>Bước 2: Tải và khoanh vùng ảnh</legend>
+                    <div class="setting-item">
+                        <label for="main-image-upload">Tải lên ảnh chính:</label>
+                        <input type="file" id="main-image-upload" accept="image/*">
+                        <small>Hoặc dán ảnh (Ctrl+V) vào vùng làm việc.</small>
+                    </div>
+                    <p class="instruction-text" id="draw-instruction" style="display: none;">
+                        Dùng chuột vẽ một vùng khép kín trên ảnh để chọn khu vực cần tạo hiệu ứng.
+                    </p>
+                </fieldset>
+            </div>
+            
+            <div class="settings-group">
+                <button id="create-video-btn" disabled>Tạo Video</button>
+                <button id="reset-btn">Làm lại từ đầu</button>
+            </div>
+
+            <footer>
+                <p>Được tạo bởi AI. Chúc bạn sáng tạo!</p>
+            </footer>
+        </aside>
+
+        <!-- KHU VỰC LÀM VIỆC CHÍNH -->
+        <main class="main-content">
+            <div id="workspace-placeholder">
+                <h2>Vùng làm việc</h2>
+                <p>Hãy bắt đầu bằng cách cài đặt các thông số ở thanh bên trái.</p>
+                <p>Ảnh của bạn sẽ được hiển thị ở đây.</p>
+            </div>
+            <div class="canvas-wrapper" style="display: none;">
+                <!-- Canvas được xếp chồng lên nhau cho hiển thị -->
+                <canvas id="bg-canvas"></canvas>
+                <canvas id="drawing-canvas"></canvas>
+                <canvas id="overlay-canvas"></canvas>
+                <canvas id="hand-canvas"></canvas>
+                <canvas id="export-canvas" style="display: none;"></canvas>
+            </div>
+            <div id="loading-indicator" class="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p id="loading-text">Đang xử lý, vui lòng chờ...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- THAY ĐỔI: Thêm Modal xem trước video -->
+    <div id="video-preview-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>Xem trước Video</h2>
+            <video id="video-preview" controls></video>
+            <div class="modal-actions">
+                <button id="download-video-btn">Tải Video Về</button>
+                <button id="close-modal-btn" class="secondary-btn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
